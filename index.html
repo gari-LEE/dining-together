@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우리들의 노래방 추억 (MAX)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+    <style>
+        /* Jua 폰트 적용 */
+        body, h1, h2, h3, p, span, div {
+            font-family: 'Jua', sans-serif;
+        }
+
+        /* 배경: 별 + 오로라 효과 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(125deg, #ff3cda, #00c3ff, #7a33ff, #ff3cda);
+            background-size: 400% 400%;
+            animation: aurora-glow 16s ease infinite;
+            z-index: -3;
+            opacity: 0.4;
+        }
+        
+        @keyframes aurora-glow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 네온사인 텍스트 효과 */
+        .neon-text {
+            animation: neon-glow-intense 1.5s ease-in-out infinite alternate;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+        
+        .neon-pink {
+             color: #fca5f1;
+             text-shadow:
+                0 0 5px #fff,
+                0 0 10px #f0a,
+                0 0 20px #f0a,
+                0 0 35px #f0a;
+        }
+
+        @keyframes neon-glow-intense {
+            from {
+                text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #0fa, 0 0 40px #0fa, 0 0 50px #0fa, 0 0 60px #0fa, 0 0 70px #0fa;
+            }
+            to {
+                text-shadow: 0 0 20px #fff, 0 0 30px #4dffc3, 0 0 40px #4dffc3, 0 0 50px #4dffc3, 0 0 60px #4dffc3, 0 0 70px #4dffc3, 0 0 80px #4dffc3;
+            }
+        }
+        
+        /* 배경에 반짝이는 별 효과 */
+        @keyframes move-twink-back {
+            from {background-position:0 0;}
+            to {background-position:-10000px 5000px;}
+        }
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            background: transparent url(https://www.script-tutorials.com/demos/360/images/stars.png) repeat top center;
+            z-index: -2;
+            animation: move-twink-back 200s linear infinite;
+        }
+
+        /* 카드 등장 애니메이션 */
+        @keyframes card-flip-in {
+            from {
+                opacity: 0;
+                transform: translateY(50px) rotateX(-90deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0deg);
+            }
+        }
+
+        .animated-card {
+            animation: card-flip-in 1s ease-out forwards;
+            opacity: 0;
+            transform-origin: bottom center;
+        }
+        
+        /* 각 카드에 시간차를 두고 애니메이션 적용 */
+        .gif-card:nth-child(1) { animation-delay: 0.2s; }
+        .gif-card:nth-child(2) { animation-delay: 0.4s; }
+        .gif-card:nth-child(3) { animation-delay: 0.6s; }
+        .gif-card:nth-child(4) { animation-delay: 0.8s; }
+        .gif-card:nth-child(5) { animation-delay: 1.0s; }
+        .gif-card:nth-child(6) { animation-delay: 1.2s; }
+        .gif-card:nth-child(7) { animation-delay: 1.4s; }
+        .settlement-card { animation-delay: 1.6s; }
+
+        /* 카드 3D 기울임 효과 */
+        .gif-card {
+            transition: transform 0.1s ease;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+        
+        /* 정산 카드 테두리 애니메이션 */
+        .settlement-card {
+            animation-name: card-flip-in, pulsate-border;
+            animation-duration: 1s, 2s;
+            animation-timing-function: ease-out, linear;
+            animation-fill-mode: forwards, none;
+            animation-iteration-count: 1, infinite;
+        }
+        @keyframes pulsate-border {
+            0% { box-shadow: 0 0 15px 0px rgba(250, 204, 21, 0.5); }
+            50% { box-shadow: 0 0 25px 8px rgba(250, 204, 21, 0.8); }
+            100% { box-shadow: 0 0 15px 0px rgba(250, 204, 21, 0.5); }
+        }
+
+        /* 마우스 커서 따라다니는 효과 */
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: #00c3ff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: 0 0 10px #00c3ff, 0 0 20px #00c3ff, 0 0 30px #00c3ff;
+            transform: translate(-50%, -50%);
+            animation: sparkle-fade 0.5s forwards;
+        }
+        @keyframes sparkle-fade {
+            to {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 overflow-x-hidden">
+    <!-- 반짝이는 별 배경 -->
+    <div class="stars"></div>
+
+    <div class="container mx-auto px-4 py-12 relative z-10">
+        <!-- 헤더 -->
+        <header class="text-center mb-16">
+            <h1 class="text-5xl md:text-7xl font-bold neon-text mb-2">우리들의 노래방 추억</h1>
+            <p class="text-xl md:text-2xl text-pink-400 neon-pink">🔥 잊지 못할 8월 7일 그날의 기록 🔥</p>
+        </header>
+
+        <!-- GIF 갤러리 -->
+        <main id="gif-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 md:gap-10" style="perspective: 1000px;">
+            
+            <!-- GIF 아이템 1 -->
+            <div class="animated-card gif-card group bg-black bg-opacity-50 rounded-lg shadow-lg overflow-hidden border-2 border-cyan-400">
+                <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExcGwwZ2hmeDFrZWFpZ2w0azF2Z28xZ3hjb2VsMXp5OGkyMWd5OHkzdSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/143qWPF33HtSTK/giphy.gif" alt="새로운 노래방 GIF" class="w-full h-64 object-cover">
+                <div class="p-4">
+                    <p class="text-white text-lg text-center">#어제 4명_노래 부를때 표정</p>
+                </div>
+            </div>
+            <!-- // GIF 아이템 1 -->
+
+            <!-- GIF 아이템 2 -->
+            <div class="animated-card gif-card group bg-black bg-opacity-50 rounded-lg shadow-lg overflow-hidden border-2 border-pink-500">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExd2JpZ2J5a251a3FqZ2p1eWJ2aW55Z21mM2tqZ3h2b214aWl5dDJqZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/j3gsT2RsH9K0w/giphy.gif" alt="노래방 GIF 2" class="w-full h-64 object-cover">
+                <div class="p-4">
+                    <p class="text-white text-lg text-center">#와우 씬난다~_춤폭발 정훈프로!!</p>
+                </div>
+            </div>
+            <!-- // GIF 아이템 2 -->
+
+            <!-- GIF 아이템 3 -->
+            <div class="animated-card gif-card group bg-black bg-opacity-50 rounded-lg shadow-lg overflow-hidden border-2 border-green-400">
+                <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExcXNrZDlsYzNpeGdybXdpdXRoa3RseWtidHQ3YngxejRheDB0eWxhaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MddRluS5MsdJFKg6ru/giphy.gif" alt="노래방 GIF 3" class="w-full h-64 object-cover">
+                <div class="p-4">
+                    <p class="text-white text-lg text-center">#손에 담배들고 노래부른듯한_유미프로ㅋㅋ</p>
+                </div>
+            </div>
+            <!-- // GIF 아이템 3 -->
+
+            <!-- GIF 아이템 4 -->
+            <div class="animated-card gif-card group bg-black bg-opacity-50 rounded-lg shadow-lg overflow-hidden border-2 border-purple-500">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2F0cnZ4bXFzN2s5M2Z2N2x2c2RkYmJ2eXN0M3F0Z2E4M3V4cGQzYSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/BlVnrxJgTGsUw/giphy.gif" alt="노래방 GIF 4" class="w-full h-64 object-cover">
+                <div class="p-4">
+                    <p class="text-white text-lg text-center">#마이크는_내운명</p>
+                </div>
+            </div>
+            <!-- // GIF 아이템 4 -->
+            
+            <!-- GIF 아이템 5 -->
+            <div class="animated-card gif-card group bg-black bg-opacity-50 rounded-lg shadow-lg overflow-hidden border-2 border-yellow-400">
+                <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMXRuYXl5ZmxxcXVwdmxlaHBubW01M2lsNThyejEyYmlhcDhkaDlsdSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Z81PCE2hyDMSmkBvKR/giphy.gif" alt="노래방 GIF 5" class="w-full h-64 object-cover">
+                <div class="p-4">
+                    <p class="text-white text-lg text-center">#폭염주의보 NO_안일어남 주의보 OK_미프로ㅋㅋ</p>
+                </div>
+            </div>
+            <!-- // GIF 아이템 5 -->
+
+            <!-- GIF 아이템 6 -->
+            <div class="animated-card gif-card group bg-black bg-opacity-50 rounded-lg shadow-lg overflow-hidden border-2 border-red-500">
+                <img src="https://media1.tenor.com/m/f8O2LfcYhjMAAAAd/knock-knock-im-here.gif" alt="노래방 GIF 6" class="w-full h-64 object-cover">
+                <div class="p-4">
+                    <p class="text-white text-lg text-center">#문열고_춤추며 들어오는 현주프로~</p>
+                </div>
+            </div>
+            <!-- // GIF 아이템 6 -->
+            
+            <!-- GIF 아이템 7 -->
+            <div class="animated-card gif-card group bg-black bg-opacity-50 rounded-lg shadow-lg overflow-hidden border-2 border-blue-400">
+                <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHFsd2EyN3ppaWs1MmFvdmJvNGZ2dzJzNTl0MjFhdTBnanZpbTF4biZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/d2lcHJTG5Tscg/giphy.gif" alt="노래방 GIF 7" class="w-full h-64 object-cover">
+                <div class="p-4">
+                    <p class="text-white text-lg text-center">#8월8일_일어난 우리들 모습..</p>
+                </div>
+            </div>
+            <!-- // GIF 아이템 7 -->
+        </main>
+
+        <!-- [수정됨] 정산 안내 (독립된 섹션으로 이동) -->
+        <section class="animated-card settlement-card mt-16 max-w-lg mx-auto bg-gray-900 bg-opacity-70 rounded-lg shadow-lg border-2 border-yellow-400 p-8 text-center backdrop-blur-sm">
+            <h3 class="text-3xl text-yellow-300 mb-6 font-bold">🍻 정산 타임! 🍻</h3>
+            <div class="text-white text-xl space-y-3">
+                <p>1차: 135,400원</p>
+                <p>2차: 95,000원</p>
+                <p class="text-2xl font-bold mt-4">총합 : 230,400원</p>
+                <p class="text-yellow-300 text-3xl font-bold">1인당 : 57,600원</p>
+            </div>
+            <div class="mt-8 text-white text-xl bg-gray-800 rounded-md p-4">
+                <p>케이뱅크 : 100-108-861322 (이정훈)</p>
+                <p class="mt-3 text-lg">욜로 입금 부탁드려용~ 😉영수증 보고 싶은사람 come on!</p>
+            </div>
+        </section>
+        <!-- // 정산 안내 -->
+
+        <!-- 푸터 -->
+        <footer class="text-center mt-16">
+            <p class="text-gray-400">Created with ❤️ by the best team ever.</p>
+        </footer>
+    </div>
+
+    <script>
+        // 마우스 따라다니는 반짝이 효과
+        document.addEventListener('mousemove', (e) => {
+            let sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            document.body.appendChild(sparkle);
+
+            sparkle.style.left = `${e.pageX}px`;
+            sparkle.style.top = `${e.pageY}px`;
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 500);
+        });
+
+        // 3D 카드 기울임 효과
+        const cards = document.querySelectorAll('.gif-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+
+                const rotateX = -y / 20; // 기울기 강도 조절
+                const rotateY = x / 20;
+
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+            });
+        });
+    </script>
+</body>
+</html>
